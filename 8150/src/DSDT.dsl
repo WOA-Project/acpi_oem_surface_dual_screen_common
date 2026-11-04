@@ -70620,11 +70620,7 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM8150 ", 0x00000003)
                     }
                     Interrupt (ResourceConsumer, Edge, ActiveHigh, Shared, ,, )
                     {
-                        0x00000223,
-                    }
-                    Interrupt (ResourceConsumer, Level, ActiveHigh, Shared, ,, )
-                    {
-                        0x00000249,
+                        0x00000253,
                     }
                     Interrupt (ResourceConsumer, Level, ActiveHigh, Shared, ,, )
                     {
@@ -71008,7 +71004,7 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM8150 ", 0x00000003)
                             "\\_SB.GIO0", 0x00, ResourceConsumer, ,
                             )
                             {   // Pin list
-                                0x0180
+                                0x0140
                             }
                     })
                     Return (RBF1) /* \_SB_.PCI0.RP1_._CRS.RBF1 */
@@ -71548,7 +71544,7 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM8150 ", 0x00000003)
                             "\\_SB.GIO0", 0x00, ResourceConsumer, ,
                             )
                             {   // Pin list
-                                0x01C0
+                                0x0180
                             }
                     })
                     Return (RBUF) /* \_SB_.PCI1.RP1_._CRS.RBUF */
@@ -73806,7 +73802,7 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM8150 ", 0x00000003)
                     "\\_SB.GIO0", 0x00, ResourceConsumer, ,
                     )
                     {   // Pin list
-                        0x0140
+                        0x0100
                     }
                 GpioIo (Shared, PullUp, 0x01F4, 0x0000, IoRestrictionInputOnly,
                     "\\_SB.GIO0", 0x00, ResourceConsumer, ,

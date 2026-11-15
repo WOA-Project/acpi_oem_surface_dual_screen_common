@@ -242,7 +242,7 @@ Device (TSPI)
                         PLD_Bay                = 0,
                         PLD_Ejectable          = 0,
                         PLD_EjectRequired      = 0,
-                        PLD_CabinetNumber      = 1,
+                        PLD_CabinetNumber      = 0,
                         PLD_CardCageNumber     = 0,
                         PLD_Reference          = 0,
                         PLD_Rotation           = 0,
@@ -251,7 +251,7 @@ Device (TSPI)
                         PLD_HorizontalOffset   = 22)
                     */
                     0x82, 0x00, 0x00, 0x00, 0x58, 0x03, 0x75, 0x04,
-                    0x61, 0x0D, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
+                    0x61, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                     0x8D, 0x00, 0x16, 0x00
                 }
             })
@@ -291,7 +291,7 @@ Device (TSPI)
                         PLD_Bay                = 0,
                         PLD_Ejectable          = 0,
                         PLD_EjectRequired      = 0,
-                        PLD_CabinetNumber      = 0,
+                        PLD_CabinetNumber      = 1,
                         PLD_CardCageNumber     = 0,
                         PLD_Reference          = 0,
                         PLD_Rotation           = 0,
@@ -300,7 +300,7 @@ Device (TSPI)
                         PLD_HorizontalOffset   = 22)
                     */
                     0x82, 0x00, 0x00, 0x00, 0x58, 0x03, 0x75, 0x04,
-                    0x61, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                    0x61, 0x0D, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
                     0x8D, 0x00, 0x16, 0x00
                 }
             })
@@ -361,7 +361,7 @@ Device (TSPI)
                         PLD_Bay                = 0,
                         PLD_Ejectable          = 0,
                         PLD_EjectRequired      = 0,
-                        PLD_CabinetNumber      = 1,
+                        PLD_CabinetNumber      = 0,
                         PLD_CardCageNumber     = 0,
                         PLD_Reference          = 0,
                         PLD_Rotation           = 0,
@@ -370,7 +370,7 @@ Device (TSPI)
                         PLD_HorizontalOffset   = 22)
                     */
                     0x82, 0x00, 0x00, 0x00, 0x58, 0x03, 0x75, 0x04,
-                    0x61, 0x0D, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
+                    0x61, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                     0x8D, 0x00, 0x16, 0x00
                 }
             })
@@ -410,7 +410,7 @@ Device (TSPI)
                         PLD_Bay                = 0,
                         PLD_Ejectable          = 0,
                         PLD_EjectRequired      = 0,
-                        PLD_CabinetNumber      = 0,
+                        PLD_CabinetNumber      = 1,
                         PLD_CardCageNumber     = 0,
                         PLD_Reference          = 0,
                         PLD_Rotation           = 0,
@@ -419,7 +419,7 @@ Device (TSPI)
                         PLD_HorizontalOffset   = 22)
                     */
                     0x82, 0x00, 0x00, 0x00, 0x58, 0x03, 0x75, 0x04,
-                    0x61, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                    0x61, 0x0D, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
                     0x8D, 0x00, 0x16, 0x00
                 }
             })

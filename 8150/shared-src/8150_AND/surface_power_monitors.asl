@@ -35,27 +35,6 @@ Device (PA01)
     Name (_CID, "MAX34417")
     Name (_UID, 1)
 
-    Method (_CRS, 0x0, NotSerialized)
-    {
-        Name (RBUF,
-            ResourceTemplate ()
-            {
-                // I2C
-                I2CSerialBus(
-                    0x0012,
-                    ControllerInitiated,
-                    400000,
-                    AddressingMode7Bit,
-                    "\\_SB.IC20",
-                    ,
-                    ,
-                    ,
-                    )
-            }
-        )
-        Return(RBUF)
-    }
-
     Method (_STA)
     {
         If (TE21() || TDVM())
@@ -65,6 +44,52 @@ Device (PA01)
         Else
         {
             Return (0xf)
+        }
+    }
+
+    Method (_CRS, 0, NotSerialized)
+    {
+        Name (RBUF, ResourceTemplate ()
+        {
+            I2CSerialBus(0x12, ControllerInitiated, 400000, AddressingMode7Bit, "\\_SB.IC20", 0, ResourceConsumer, , )
+        })
+        Return (RBUF)
+    }
+
+    // PEP Proxy Support
+    Name(PGID, Buffer(10) {"\\_SB.PA01"})       // Device ID buffer - PGID (Pep given ID)
+
+    Name(DBUF, Buffer(DBFL) {})                 // Device ID buffer - PGID (Pep given ID)
+    CreateByteField(DBUF, 0x0, STAT)            // STATUS 1 BYTE
+                                                // HIDDEN 1 BYTE (SIZE)
+    CreateByteField(DBUF, 2, DVAL)              // Packet value, 1 BYTES Device Status
+    CreateField(DBUF, 24, 160, DEID)            // Device ID, 20 BYTES (160 Bits)
+
+    Method (_S1D, 0) { Return (3) }             // S1 => D3
+    Method (_S2D, 0) { Return (3) }             // S2 => D3
+    Method (_S3D, 0) { Return (3) }             // S3 => D3
+
+    Method(_PS0, 0x0, NotSerialized)
+    {
+        Debug = "Entering _PS0 for PA01"
+        Store(Buffer(ESNL){}, DEID)
+        Store(0, DVAL)
+        Store(PGID, DEID)
+        If(\_SB.ABD.AVBL)
+        {
+            Store(DBUF, \_SB.PEP0.FLD0)
+        }
+    }
+
+    Method(_PS3, 0x0, NotSerialized)
+    {
+        Debug = "Entering _PS3 for PA01"
+        Store(Buffer(ESNL){}, DEID)
+        Store(3, DVAL)
+        Store(PGID, DEID)
+        If(\_SB.ABD.AVBL)
+        {
+            Store(DBUF, \_SB.PEP0.FLD0)
         }
     }
 
@@ -137,9 +162,41 @@ Device (PA01)
             return (Buffer() {0})
         }
     }
+}
+
+//
+// Power Meter Max34417
+//
+Device (PA05)
+{
+    Name (_HID, "MAX34417")
+    Name (_CID, "MAX34417")
+    Name (_UID, 5)
+
+    Method (_STA)
+    {
+        If (TE21() || TDVM())
+        {
+            Return (0x0)
+        }
+        Else
+        {
+            Return (0xf)
+        }
+    }
+
+    Method (_CRS, 0, NotSerialized)
+    {
+        Name (RBUF, ResourceTemplate ()
+        {
+            I2CSerialBus(0x1A, ControllerInitiated, 400000, AddressingMode7Bit, "\\_SB.IC20", 0, ResourceConsumer, , )
+        })
+        Return (RBUF)
+    }
 
     // PEP Proxy Support
-    Name(PGID, Buffer(10) {"\\_SB.PA01"})       // Device ID buffer - PGID (Pep given ID)
+    Name(PGID, Buffer(10) {"\\_SB.PA05"})       // Device ID buffer - PGID (Pep given ID)
+
     Name(DBUF, Buffer(DBFL) {})                 // Device ID buffer - PGID (Pep given ID)
     CreateByteField(DBUF, 0x0, STAT)            // STATUS 1 BYTE
                                                 // HIDDEN 1 BYTE (SIZE)
@@ -152,6 +209,7 @@ Device (PA01)
 
     Method(_PS0, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS0 for PA05"
         Store(Buffer(ESNL){}, DEID)
         Store(0, DVAL)
         Store(PGID, DEID)
@@ -163,52 +221,13 @@ Device (PA01)
 
     Method(_PS3, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS3 for PA05"
         Store(Buffer(ESNL){}, DEID)
         Store(3, DVAL)
         Store(PGID, DEID)
         If(\_SB.ABD.AVBL)
         {
             Store(DBUF, \_SB.PEP0.FLD0)
-        }
-    }
-}
-
-Device (PA05)
-{
-    Name (_HID, "MAX34417")
-    Name (_CID, "MAX34417")
-    Name (_UID, 5)
-
-    Method (_CRS, 0x0, NotSerialized)
-    {
-        Name (RBUF,
-            ResourceTemplate ()
-            {
-                // I2C
-                I2CSerialBus(
-                    0x001A,
-                    ControllerInitiated,
-                    400000,
-                    AddressingMode7Bit,
-                    "\\_SB.IC20",
-                    ,
-                    ,
-                    ,
-                    )
-            }
-        )
-        Return(RBUF)
-    }
-
-    Method (_STA)
-    {
-        If (TE21() || TDVM())
-        {
-            Return (0x0)
-        }
-        Else
-        {
-            Return (0xf)
         }
     }
 
@@ -281,9 +300,44 @@ Device (PA05)
             return (Buffer() {0})
         }
     }
+}
+
+//
+// Power Meter Max34417
+//
+Device (PA07)
+{
+    Name (_HID, "MAX34417")
+    Name (_CID, "MAX34417")
+    Name (_UID, 7)
+
+    Method (_STA)
+    {
+        Debug = "Board ID:"
+        Debug = \_SB.BDID
+
+        If (TE21() || TDVM())
+        {
+            Return (0x0)
+        }
+        Else
+        {
+            Return (0xf)
+        }
+    }
+
+    Method (_CRS, 0, NotSerialized)
+    {
+        Name (RBUF, ResourceTemplate ()
+        {
+            I2CSerialBus(0x1E, ControllerInitiated, 400000, AddressingMode7Bit, "\\_SB.IC20", 0, ResourceConsumer, , )
+        })
+        Return (RBUF)
+    }
 
     // PEP Proxy Support
-    Name(PGID, Buffer(10) {"\\_SB.PA05"})       // Device ID buffer - PGID (Pep given ID)
+    Name(PGID, Buffer(10) {"\\_SB.PA07"})       // Device ID buffer - PGID (Pep given ID)
+
     Name(DBUF, Buffer(DBFL) {})                 // Device ID buffer - PGID (Pep given ID)
     CreateByteField(DBUF, 0x0, STAT)            // STATUS 1 BYTE
                                                 // HIDDEN 1 BYTE (SIZE)
@@ -296,6 +350,7 @@ Device (PA05)
 
     Method(_PS0, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS0 for PA07"
         Store(Buffer(ESNL){}, DEID)
         Store(0, DVAL)
         Store(PGID, DEID)
@@ -307,52 +362,13 @@ Device (PA05)
 
     Method(_PS3, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS3 for PA07"
         Store(Buffer(ESNL){}, DEID)
         Store(3, DVAL)
         Store(PGID, DEID)
         If(\_SB.ABD.AVBL)
         {
             Store(DBUF, \_SB.PEP0.FLD0)
-        }
-    }
-}
-
-Device (PA07)
-{
-    Name (_HID, "MAX34417")
-    Name (_CID, "MAX34417")
-    Name (_UID, 7)
-
-    Method (_CRS, 0x0, NotSerialized)
-    {
-        Name (RBUF,
-            ResourceTemplate ()
-            {
-                // I2C
-                I2CSerialBus(
-                    0x001E,
-                    ControllerInitiated,
-                    400000,
-                    AddressingMode7Bit,
-                    "\\_SB.IC20",
-                    ,
-                    ,
-                    ,
-                    )
-            }
-        )
-        Return(RBUF)
-    }
-
-    Method (_STA)
-    {
-        If (TE21() || TDVM())
-        {
-            Return (0x0)
-        }
-        Else
-        {
-            Return (0xf)
         }
     }
 
@@ -425,9 +441,41 @@ Device (PA07)
             return (Buffer() {0})
         }
     }
+}
+
+//
+// Power Meter Max34417
+//
+Device (PA06)
+{
+    Name (_HID, "MAX34417")
+    Name (_CID, "MAX34417")
+    Name (_UID, 6)
+
+    Method (_STA)
+    {
+        If (TE21() || TDVM())
+        {
+            Return (0x0)
+        }
+        Else
+        {
+            Return (0xf)
+        }
+    }
+
+    Method (_CRS, 0, NotSerialized)
+    {
+        Name (RBUF, ResourceTemplate ()
+        {
+            I2CSerialBus(0x1C, ControllerInitiated, 400000, AddressingMode7Bit, "\\_SB.I2C2", 0, ResourceConsumer, , )
+        })
+        Return (RBUF)
+    }
 
     // PEP Proxy Support
-    Name(PGID, Buffer(10) {"\\_SB.PA07"})       // Device ID buffer - PGID (Pep given ID)
+    Name(PGID, Buffer(10) {"\\_SB.PA06"})       // Device ID buffer - PGID (Pep given ID)
+
     Name(DBUF, Buffer(DBFL) {})                 // Device ID buffer - PGID (Pep given ID)
     CreateByteField(DBUF, 0x0, STAT)            // STATUS 1 BYTE
                                                 // HIDDEN 1 BYTE (SIZE)
@@ -440,6 +488,7 @@ Device (PA07)
 
     Method(_PS0, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS0 for PA06"
         Store(Buffer(ESNL){}, DEID)
         Store(0, DVAL)
         Store(PGID, DEID)
@@ -451,52 +500,13 @@ Device (PA07)
 
     Method(_PS3, 0x0, NotSerialized)
     {
+        Debug = "Entering _PS3 for PA06"
         Store(Buffer(ESNL){}, DEID)
         Store(3, DVAL)
         Store(PGID, DEID)
         If(\_SB.ABD.AVBL)
         {
             Store(DBUF, \_SB.PEP0.FLD0)
-        }
-    }
-}
-
-Device (PA06)
-{
-    Name (_HID, "MAX34417")
-    Name (_CID, "MAX34417")
-    Name (_UID, 6)
-
-    Method (_CRS, 0x0, NotSerialized)
-    {
-        Name (RBUF,
-            ResourceTemplate ()
-            {
-                // I2C
-                I2CSerialBus(
-                    0x001C,
-                    ControllerInitiated,
-                    400000,
-                    AddressingMode7Bit,
-                    "\\_SB.I2C2",
-                    ,
-                    ,
-                    ,
-                    )
-            }
-        )
-        Return(RBUF)
-    }
-
-    Method (_STA)
-    {
-        If (TE21() || TDVM())
-        {
-            Return (0x0)
-        }
-        Else
-        {
-            Return (0xf)
         }
     }
 
